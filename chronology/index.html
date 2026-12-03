@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronology · Beatles on Audio</title>
+<style>
+  :root { --bg:#1c1713; --panel:#261f19; --text:#efe6d2; --muted:#a39780; --line:#3d3329; --accent:#e0a82e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 Georgia,"Times New Roman",serif; min-height:100vh; display:flex; flex-direction:column; }
+  a { color:var(--accent); text-decoration:none; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  nav { display:flex; gap:18px; justify-content:center; padding:16px 20px; border-bottom:1px solid var(--line); font:15px/1.4 system-ui,sans-serif; }
+  main { flex:1; width:100%; max-width:760px; margin:0 auto; padding:32px 20px 40px; }
+  h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.1; margin:0 0 8px; text-align:center; }
+  .sub { text-align:center; color:var(--muted); font:16px/1.5 system-ui,sans-serif; margin:0 0 32px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .year { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:1/1; border:1px solid var(--line); border-radius:4px; overflow:hidden; color:var(--text);
+          background: linear-gradient(rgba(28,23,19,.45), rgba(28,23,19,.7)), var(--img, none), var(--panel); background-size:cover; background-position:center; }
+  .year span { font-size:clamp(1.8rem,9vw,2.6rem); font-weight:700; letter-spacing:.04em; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  .year:hover, .year:focus-visible { border-color:var(--accent); }
+  .year:hover span, .year:focus-visible span { color:var(--accent); }
+  @media (min-width:560px) { .grid { grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:720px) { .grid { grid-template-columns:repeat(4,1fr); } }
+  footer { text-align:center; padding:20px; border-top:1px solid var(--line); color:var(--muted); font:14px/1.4 system-ui,sans-serif; }
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation">
+  <a href="../index.html">Home</a>
+  <a href="../series/index.html">Series</a>
+</nav>
+<main>
+  <h1>Chronology</h1>
+  <p class="sub">Choose a year.</p>
+  <div class="grid">
+    <a class="year" href="1957/index.html" style="--img:url(../images/years/1957.jpg)"><span>1957</span></a>
+    <a class="year" href="1958/index.html" style="--img:url(../images/years/1958.jpg)"><span>1958</span></a>
+    <a class="year" href="1960/index.html" style="--img:url(../images/years/1960.jpg)"><span>1960</span></a>
+    <a class="year" href="1961/index.html" style="--img:url(../images/years/1961.jpg)"><span>1961</span></a>
+    <a class="year" href="1962/index.html" style="--img:url(../images/years/1962.jpg)"><span>1962</span></a>
+    <a class="year" href="1963/index.html" style="--img:url(../images/years/1963.jpg)"><span>1963</span></a>
+    <a class="year" href="1964/index.html" style="--img:url(../images/years/1964.jpg)"><span>1964</span></a>
+    <a class="year" href="1965/index.html" style="--img:url(../images/years/1965.jpg)"><span>1965</span></a>
+    <a class="year" href="1966/index.html" style="--img:url(../images/years/1966.jpg)"><span>1966</span></a>
+    <a class="year" href="1967/index.html" style="--img:url(../images/years/1967.jpg)"><span>1967</span></a>
+    <a class="year" href="1968/index.html" style="--img:url(../images/years/1968.jpg)"><span>1968</span></a>
+    <a class="year" href="1969/index.html" style="--img:url(../images/years/1969.jpg)"><span>1969</span></a>
+    <a class="year" href="1970/index.html" style="--img:url(../images/years/1970.jpg)"><span>1970</span></a>
+  </div>
+</main>
+<footer>An informational archive. No audio is hosted or distributed.</footer>
+      </body>
