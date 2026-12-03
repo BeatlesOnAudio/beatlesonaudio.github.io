@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beatles on Audio</title>
+<style>
+  :root { --bg:#1c1713; --panel:#261f19; --text:#efe6d2; --muted:#a39780; --line:#3d3329; --accent:#e0a82e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 Georgia,"Times New Roman",serif; min-height:100vh; display:flex; flex-direction:column; }
+  a { color:var(--accent); text-decoration:none; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  main { flex:1; width:100%; max-width:760px; margin:0 auto; padding:56px 20px 40px; }
+  h1 { font-size:clamp(2.2rem,9vw,3.4rem); line-height:1.05; margin:0 0 12px; text-align:center; }
+  .lema { text-align:center; color:var(--muted); font:17px/1.5 system-ui,sans-serif; margin:0 auto 44px; max-width:34ch; }
+  .menu { display:grid; gap:16px; }
+  .opcion { display:block; padding:24px; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:4px; color:var(--text); }
+  .opcion:hover { border-color:var(--accent); }
+  .opcion strong { display:block; font-size:1.5rem; margin-bottom:4px; color:var(--accent); }
+  .opcion span { color:var(--muted); font:15px/1.5 system-ui,sans-serif; }
+  footer { text-align:center; padding:20px; border-top:1px solid var(--line); color:var(--muted); font:14px/1.4 system-ui,sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Beatles on Audio</h1>
+  <p class="lema">Archivo de las grabaciones de The Beatles, tape por tape.</p>
+  <div class="menu">
+    <a class="opcion" href="cronologia/index.html">
+      <strong>Cronología</strong>
+      <span>Los tapes ordenados por año, de 1957 a 1970.</span>
+    </a>
+    <a class="opcion" href="series/index.html">
+      <strong>Series</strong>
+      <span>Los tapes agrupados por tipo: estudio, lanzamiento, en vivo, demo y entrevista.</span>
+    </a>
+  </div>
+</main>
+<footer>Proyecto de archivo informativo. No aloja ni distribuye audio.</footer>
+</body>
+        </html>
