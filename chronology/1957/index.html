@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1957 · Beatles on Audio</title>
+<style>
+  :root { --bg:#1c1713; --panel:#261f19; --text:#efe6d2; --muted:#a39780; --line:#3d3329; --accent:#e0a82e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 Georgia,"Times New Roman",serif; min-height:100vh; display:flex; flex-direction:column; }
+  a { color:var(--accent); text-decoration:none; }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  nav { display:flex; gap:18px; justify-content:center; padding:16px 20px; border-bottom:1px solid var(--line); font:15px/1.4 system-ui,sans-serif; }
+  main { flex:1; width:100%; max-width:760px; margin:0 auto; padding:32px 20px 40px; }
+  .crumb { text-align:center; color:var(--muted); font:15px/1.4 system-ui,sans-serif; margin:0 0 8px; }
+  h1 { font-size:clamp(2.4rem,10vw,3.4rem); line-height:1.1; margin:0 0 8px; text-align:center; }
+  .sub { text-align:center; color:var(--muted); font:16px/1.5 system-ui,sans-serif; margin:0 0 32px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px 14px; }
+  .tape { display:block; color:var(--text); }
+  .thumb { aspect-ratio:1/1; border:1px solid var(--line); border-radius:4px;
+           background: var(--img, none), radial-gradient(circle at 50% 50%, transparent 0 16%, var(--line) 17% 20%, transparent 21% 100%), var(--panel);
+           background-size:cover; background-position:center; }
+  .tape:hover .thumb, .tape:focus-visible .thumb { border-color:var(--accent); }
+  .tape h2 { font-size:1.05rem; line-height:1.3; margin:10px 0 4px; }
+  .tape .type { margin:0; color:var(--accent); font:600 15px/1.4 system-ui,sans-serif; }
+  .tape .date { margin:2px 0 0; color:var(--muted); font:15px/1.4 system-ui,sans-serif; }
+  @media (min-width:560px) { .grid { grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:720px) { .grid { grid-template-columns:repeat(4,1fr); } }
+  footer { text-align:center; padding:20px; border-top:1px solid var(--line); color:var(--muted); font:14px/1.4 system-ui,sans-serif; }
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation">
+  <a href="../../index.html">Home</a>
+  <a href="../index.html">Chronology</a>
+  <a href="../../series/index.html">Series</a>
+</nav>
+<main>
+  <p class="crumb"><a href="../index.html">Chronology</a> › 1957</p>
+  <h1>1957</h1>
+  <p class="sub">1 tape</p>
+  <div class="grid">
+    <a class="tape" href="live-in-st-peters-church-hall.html">
+      <div class="thumb" style="--img:url(../../images/tapes/1957-07-06.jpg)"></div>
+      <h2>Live in St Peter’s Church Hall, England</h2>
+      <p class="type">[Live]</p>
+      <p class="date">6 July 1957</p>
+    </a>
+  </div>
+</main>
+<footer>An informational archive. No audio is hosted or distributed.</footer>
+</body>
+</html>
