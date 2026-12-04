@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esher Demos – Beatles on Audio</title>
+<meta name="description" content="The Esher Demos (Kinfauns demos), recorded at George Harrison's home in late May 1968: contents, sources and quality.">
+<style>
+:root {
+  --bg: #1c1713;
+  --panel: #261f19;
+  --text: #efe6d2;
+  --muted: #a39780;
+  --line: #3d3329;
+  --accent: #e0a82e;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 48px; }
+
+/* Top bar */
+.topbar { border-bottom: 1px solid var(--line); background: var(--panel); }
+.topbar .wrap { padding-bottom: 0; display: flex; gap: 22px; font-family: var(--sans); font-size: 0.95rem; }
+.topbar a { color: var(--muted); padding: 14px 0; display: inline-block; }
+.topbar a:hover { color: var(--accent); text-decoration: none; }
+
+/* Breadcrumbs */
+.crumbs { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 22px 0 0; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--accent); }
+.crumbs span[aria-hidden] { margin: 0 6px; }
+
+/* Title */
+h1 { text-align: center; font-weight: normal; font-size: 2.4rem; line-height: 1.2; margin: 34px 0 6px; }
+.type { text-align: center; color: var(--accent); font-size: 1.1rem; margin: 0 0 30px; }
+
+/* Data card */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 22px; }
+.card dl { margin: 0; }
+.card .row { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.card .row:last-child { border-bottom: 0; }
+.card dt { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); padding-top: 3px; }
+.card dd { margin: 0; }
+
+/* Sections */
+section { margin-top: 40px; }
+h2 { font-weight: normal; font-size: 1.35rem; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+/* Quality */
+.quality { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 22px; }
+.score { display: flex; align-items: baseline; gap: 6px; }
+.score .num { font-size: 3.2rem; line-height: 1; color: var(--accent); }
+.score .max { font-family: var(--sans); color: var(--muted); font-size: 1.1rem; }
+.bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 14px 0 12px; }
+.bar span { height: 10px; background: var(--line); border-radius: 2px; }
+.bar span.on { background: var(--accent); }
+details { font-family: var(--sans); font-size: 0.92rem; color: var(--muted); }
+summary { cursor: pointer; color: var(--accent); width: fit-content; }
+details ul { margin: 12px 0 0; padding-left: 20px; }
+details li { margin-bottom: 6px; }
+details p { margin: 12px 0 0; }
+
+/* Notes */
+.notes p { margin: 0 0 12px; }
+.notes p:last-child { margin-bottom: 0; }
+
+/* Contents */
+ol.tracks { list-style: none; margin: 0; padding: 0; counter-reset: track; }
+ol.tracks li { counter-increment: track; display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+ol.tracks li::before { content: counter(track) "."; width: 2rem; flex: none; text-align: right; color: var(--muted); font-family: var(--sans); font-size: 0.9rem; }
+ol.tracks .title { flex: 1; }
+ol.tracks .time { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; margin-left: 8px; padding: 0 7px; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); font-family: var(--sans); font-size: 0.75rem; line-height: 1.5; vertical-align: 2px; }
+.total { display: flex; justify-content: space-between; padding: 10px 0 0 44px; font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+
+/* Source table */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: normal; color: var(--muted); font-size: 0.88rem; }
+td.letter { color: var(--accent); width: 2rem; }
+td.num, th.num { white-space: nowrap; }
+
+/* Footer nav */
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 0.95rem; }
+
+@media (max-width: 560px) {
+  h1 { font-size: 1.9rem; }
+  .card { padding: 4px 16px; }
+  .card .row { grid-template-columns: 1fr; gap: 2px; }
+  .card dt { padding-top: 0; }
+  .total { padding-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a href="https://beatlesonaudio.github.io/">Home</a>
+    <a href="https://beatlesonaudio.github.io/chronology/">Chronology</a>
+    <a href="https://beatlesonaudio.github.io/series/">Series</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="https://beatlesonaudio.github.io/chronology/">Chronology</a><span aria-hidden="true">›</span><a href="https://beatlesonaudio.github.io/chronology/1968/">1968</a><span aria-hidden="true">›</span>Esher Demos
+  </nav>
+
+  <h1>Esher Demos</h1>
+  <p class="type">[Demo]</p>
+
+  <div class="card">
+    <dl>
+      <div class="row"><dt>Date</dt><dd>Late May 1968</dd></div>
+      <div class="row"><dt>Location</dt><dd>Kinfauns, George Harrison's home, Esher, Surrey, England</dd></div>
+      <div class="row"><dt>Recorded by</dt><dd>The Beatles, on George Harrison's Ampex four-track</dd></div>
+      <div class="row"><dt>Length</dt><dd>Unknown</dd></div>
+    </dl>
+  </div>
+
+  <section aria-labelledby="quality-h">
+    <h2 id="quality-h">Quality</h2>
+    <div class="quality">
+      <!-- To set the score, put class="on" on the first N spans of the bar and change the number. -->
+      <div class="score"><span class="num">–</span><span class="max">/10</span></div>
+      <div class="bar" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <details>
+        <summary>How it is calculated</summary>
+        <p>The score is the sum of five criteria, each worth 0, 1 or 2 points (0 to 10 in total). A total of 0 is written as 1.</p>
+        <ul>
+          <li><strong>Source:</strong> master or official 2; second generation, broadcast or soundboard 1; audience recording or heavily degraded copy 0.</li>
+          <li><strong>Noise:</strong> inaudible or slight 2; noticeable but not distracting 1; constant 0.</li>
+          <li><strong>Distortion:</strong> none 2; occasional 1; frequent 0.</li>
+          <li><strong>Clarity:</strong> full range 2; slightly dull 1; very dull or telephone-like 0.</li>
+          <li><strong>Integrity:</strong> complete and stable 2; minor jumps 1; serious cuts or unstable 0.</li>
+        </ul>
+        <p>Mono does not lose points. The best available version is rated, and each version can carry its own score. When in doubt between two levels, the lower one is used. Length does not count unless the recording is cut (Integrity).</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">Notes</h2>
+    <p>Demos recorded in a single session at George Harrison's home in Esher, in the last week of May 1968, shortly after the Beatles returned from India. The exact date is unknown. They are also called the Kinfauns demos or the White Album demos.</p>
+    <p>The tape holds 27 songs. 23 of them appear in Mark Lewisohn's list of the session. Glass Onion, Happiness Is a Warm Gun, Mean Mr. Mustard and Polythene Pam are marked <em>Presumed</em>: Anthology 3 and the 2018 release credit them to the same session, but they are not on Lewisohn's list or on the Kinfauns tape from Lennon's archive.</p>
+    <p>Tracks follow the order of the 2018 release: songs 1 to 19 in White Album running order, then the songs that did not make the album. The original running order of the tape is uncertain. Durations are those of the 2018 release.</p>
+    <p>Sour Milk Sea also circulated on older bootlegs in a different performance from the one on the 2018 release.</p>
+  </section>
+
+  <section aria-labelledby="contents-h">
+    <h2 id="contents-h">Contents</h2>
+    <ol class="tracks">
+      <li><span class="title">Back in the U.S.S.R.</span><span class="time">3:00</span></li>
+      <li><span class="title">Dear Prudence</span><span class="time">4:47</span></li>
+      <li><span class="title">Glass Onion<span class="tag">Presumed</span></span><span class="time">1:55</span></li>
+      <li><span class="title">Ob-La-Di, Ob-La-Da</span><span class="time">3:10</span></li>
+      <li><span class="title">The Continuing Story of Bungalow Bill</span><span class="time">2:40</span></li>
+      <li><span class="title">While My Guitar Gently Weeps</span><span class="time">2:41</span></li>
+      <li><span class="title">Happiness Is a Warm Gun<span class="tag">Presumed</span></span><span class="time">1:55</span></li>
+      <li><span class="title">I'm So Tired</span><span class="time">3:08</span></li>
+      <li><span class="title">Blackbird</span><span class="time">2:33</span></li>
+      <li><span class="title">Piggies</span><span class="time">2:03</span></li>
+      <li><span class="title">Rocky Raccoon</span><span class="time">2:41</span></li>
+      <li><span class="title">Julia</span><span class="time">3:54</span></li>
+      <li><span class="title">Yer Blues</span><span class="time">3:29</span></li>
+      <li><span class="title">Mother Nature's Son</span><span class="time">2:22</span></li>
+      <li><span class="title">Everybody's Got Something to Hide Except Me and My Monkey</span><span class="time">3:01</span></li>
+      <li><span class="title">Sexy Sadie</span><span class="time">2:24</span></li>
+      <li><span class="title">Revolution</span><span class="time">4:04</span></li>
+      <li><span class="title">Honey Pie</span><span class="time">1:57</span></li>
+      <li><span class="title">Cry Baby Cry</span><span class="time">2:25</span></li>
+      <li><span class="title">Sour Milk Sea</span><span class="time">3:41</span></li>
+      <li><span class="title">Junk</span><span class="time">2:34</span></li>
+      <li><span class="title">Child of Nature</span><span class="time">2:35</span></li>
+      <li><span class="title">Circles</span><span class="time">2:15</span></li>
+      <li><span class="title">Mean Mr. Mustard<span class="tag">Presumed</span></span><span class="time">2:03</span></li>
+      <li><span class="title">Polythene Pam<span class="tag">Presumed</span></span><span class="time">1:25</span></li>
+      <li><span class="title">Not Guilty</span><span class="time">3:04</span></li>
+      <li><span class="title">What's the New Mary Jane</span><span class="time">2:40</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="source-h">
+    <h2 id="source-h">Source</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th></th><th>Source</th><th class="num">Length</th><th class="num">Quality</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="letter">a</td><td>The Beatles (White Album) 50th Anniversary Edition, CD 3: Esher Demos (2018)</td><td class="num">74:26</td><td class="num">–/10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Page navigation">
+    <a href="https://beatlesonaudio.github.io/chronology/1968/">Back to 1968</a>
+    <a href="https://beatlesonaudio.github.io/chronology/">Chronology</a>
+  </nav>
+
+</main>
+</body>
+  </html>
+  
