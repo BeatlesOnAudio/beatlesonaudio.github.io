@@ -1,0 +1,1 @@
+El proyecto se llama Beatles On Audio. No completes ni deduzcas datos que no estén en el material del Jefe. Si falta algo o hay contradicción, no lo resuelvas: anótalo y pregunta. Si el día o mes es desconocido, usa XX y no lo inventes.
