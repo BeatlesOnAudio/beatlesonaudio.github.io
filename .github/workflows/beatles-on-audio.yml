@@ -29,11 +29,48 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           python3 - << 'EOF'
-          import os, json, re, urllib.request
+          import os, json, re, time, urllib.request, urllib.error
 
           def leer(path):
               return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
 
+          api_key = os.environ["GEMINI_API_KEY"]
+
+          # 1. Consultar modelos disponibles en vivo para esta clave/plan
+          list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+          try:
+              with urllib.request.urlopen(list_url, timeout=30) as r:
+                  models_data = json.loads(r.read().decode("utf-8")).get("models", [])
+          except urllib.error.HTTPError as e:
+              print("ERROR LISTANDO MODELOS:", e.code, e.read().decode("utf-8", errors="replace"))
+              raise
+
+          disponibles = []
+          for m in models_data:
+              name = m.get("name", "").replace("models/", "")
+              methods = m.get("supportedGenerationMethods", [])
+              if "generateContent" in methods:
+                  disponibles.append(name)
+
+          print("Modelos disponibles:", ", ".join(disponibles) if disponibles else "ninguno")
+
+          # Prioridad pensada para plan gratuito (rápido, buen contexto y menor consumo de cuota)
+          preferidos = [
+              "gemini-2.5-flash",
+              "gemini-2.5-flash-lite",
+              "gemini-2.0-flash",
+              "gemini-2.0-flash-lite",
+              "gemini-1.5-flash",
+              "gemini-1.5-flash-8b",
+          ]
+          candidatos = [m for m in preferidos if m in disponibles]
+          for m in disponibles:
+              if m not in candidatos and "flash" in m and "image" not in m and "tts" not in m:
+                  candidatos.append(m)
+          if not candidatos:
+              candidatos = disponibles or ["gemini-2.5-flash"]
+
+          # 2. Armar reglas y fuentes sin inventar datos
           reglas = "\n\n---\n\n".join([
               "# AGENTS.md\n" + leer("AGENTS.md"),
               "# LIDER\n" + leer("agents/lider.md"),
@@ -51,23 +88,58 @@ jobs:
           FUENTES CRUDAS:
           {os.environ['ISSUE_BODY']}
 
-          Devuelve la ficha o propuesta en formato Markdown (.md) listo para revisión humana en una Pull Request.
-          No inventes datos, usa XX si falta día/mes y deja Quality vacío o diferido."""
+          Devuelve la ficha o propuesta en formato Markdown (.md) lista para revisión humana en una Pull Request.
+          No inventes datos, usa XX si falta día/mes, conserva símbolos de fuentes (*, †, ‡) y deja Quality vacío o diferido."""
 
-          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={os.environ['GEMINI_API_KEY']}"
-          data = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-          req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+          payload = json.dumps({
+              "contents": [{"parts": [{"text": prompt}]}]
+          }).encode("utf-8")
 
-          with urllib.request.urlopen(req) as resp:
-              result = json.loads(resp.read().decode("utf-8"))
+          texto = None
+          ultimo_error = None
 
-          text = result["candidates"][0]["content"]["parts"][0]["text"]
+          for modelo in candidatos:
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+              req = urllib.request.Request(
+                  url,
+                  data=payload,
+                  headers={"Content-Type": "application/json"},
+              )
+              for intento in range(2):
+                  try:
+                      with urllib.request.urlopen(req, timeout=90) as resp:
+                          result = json.loads(resp.read().decode("utf-8"))
+                      parts = result.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                      texto = "\n".join(p.get("text", "") for p in parts if "text" in p).strip()
+                      if texto:
+                          print(f"Respuesta generada con modelo: {modelo}")
+                          break
+                  except urllib.error.HTTPError as e:
+                      body = e.read().decode("utf-8", errors="replace")
+                      print(f"HTTP {e.code} en {modelo} (intento {intento+1}): {body[:400]}")
+                      ultimo_error = e
+                      if e.code == 429 and intento == 0:
+                          time.sleep(10)
+                          continue
+                      break
+              if texto:
+                  break
 
+          if not texto:
+              if ultimo_error:
+                  raise ultimo_error
+              raise RuntimeError("Gemini no devolvió contenido de texto.")
+
+          # 3. Guardar borrador en Markdown
           os.makedirs("borradores", exist_ok=True)
-          slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", os.environ["ISSUE_TITLE"].replace("FUENTES:", "").strip()).strip("-").lower()
+          slug = re.sub(
+              r"[^a-zA-Z0-9_-]+",
+              "-",
+              os.environ["ISSUE_TITLE"].replace("FUENTES:", "").strip(),
+          ).strip("-").lower()
           out_path = f"borradores/issue-{os.environ['ISSUE_NUMBER']}-{slug or 'ficha'}.md"
           with open(out_path, "w", encoding="utf-8") as f:
-              f.write(text)
+              f.write(texto + "\n")
           print(f"Archivo generado: {out_path}")
           EOF
 
