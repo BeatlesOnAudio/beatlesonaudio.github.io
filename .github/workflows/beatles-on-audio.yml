@@ -1,0 +1,23 @@
+name: Beatles On Audio - Agentes
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  procesar-fuentes:
+    if: startsWith(github.event.issue.title, 'FUENTES:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+
+      - name: Leer reglas y fuentes
+        run: |
+          echo "Issue recibido: ${{ github.event.issue.title }}"
+          ls -la AGENTS.md agents/
+          
