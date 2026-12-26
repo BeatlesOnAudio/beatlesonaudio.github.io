@@ -16,8 +16,66 @@ jobs:
       - name: Descargar repo
         uses: actions/checkout@v4
 
-      - name: Leer reglas y fuentes
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ejecutar agentes con Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
-          echo "Issue recibido: ${{ github.event.issue.title }}"
-          ls -la AGENTS.md agents/
-          
+          python3 - << 'EOF'
+          import os, json, re, urllib.request
+
+          def leer(path):
+              return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+
+          reglas = "\n\n---\n\n".join([
+              "# AGENTS.md\n" + leer("AGENTS.md"),
+              "# LIDER\n" + leer("agents/lider.md"),
+              "# NORMALIZADOR\n" + leer("agents/normalizador.md"),
+              "# AUDITOR\n" + leer("agents/auditor.md"),
+          ])
+
+          prompt = f"""Eres el sistema multi-agente de Beatles On Audio.
+          Sigue ESTRICTAMENTE estas reglas y roles:
+          {reglas}
+
+          TAREA DEL JEFE:
+          Issue #{os.environ['ISSUE_NUMBER']}: {os.environ['ISSUE_TITLE']}
+
+          FUENTES CRUDAS:
+          {os.environ['ISSUE_BODY']}
+
+          Devuelve la ficha o propuesta en formato Markdown (.md) listo para revisión humana en una Pull Request.
+          No inventes datos, usa XX si falta día/mes y deja Quality vacío o diferido."""
+
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={os.environ['GEMINI_API_KEY']}"
+          data = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+          req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+
+          with urllib.request.urlopen(req) as resp:
+              result = json.loads(resp.read().decode("utf-8"))
+
+          text = result["candidates"][0]["content"]["parts"][0]["text"]
+
+          os.makedirs("borradores", exist_ok=True)
+          slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", os.environ["ISSUE_TITLE"].replace("FUENTES:", "").strip()).strip("-").lower()
+          out_path = f"borradores/issue-{os.environ['ISSUE_NUMBER']}-{slug or 'ficha'}.md"
+          with open(out_path, "w", encoding="utf-8") as f:
+              f.write(text)
+          print(f"Archivo generado: {out_path}")
+          EOF
+
+      - name: Abrir Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "borrador: procesar ${{ github.event.issue.title }}"
+          branch: "draft/issue-${{ github.event.issue.number }}"
+          title: "Borrador IA: ${{ github.event.issue.title }}"
+          body: "Propuesta generada a partir del Issue #${{ github.event.issue.number }}. Revisar antes de hacer merge."
+          base: main
